@@ -70,9 +70,11 @@ The host sends and receives the original bytes. The child inherits stderr. Retry
 The [example server](https://github.com/faridahmadkan/retrysift/tree/main/examples) uses the Python MCP SDK. Run these commands from the repository root. The scripted client initializes it, lists tools, reads a missing note, and tests a second strategy that creates the note and retries. A content check supplies the declared task outcome. No language model runs. Both the note and captures live in temporary directories.
 
 ```sh
-python -m pip install "mcp==1.29.0"
+python -m pip install "mcp==1.30.0"
 python examples/sdk_check.py
 ```
+
+The example on `main` also works with `mcp==2.4.1`. The SDK is optional. RetrySift itself needs no extra packages to proxy a server.
 
 For a host that accepts an `mcpServers` configuration, use absolute paths to the two executables in your virtual environment and the example in your checkout. On Windows use the executables under `Scripts`. This configuration records standalone connections in the normal data directory.
 

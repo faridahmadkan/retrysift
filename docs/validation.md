@@ -2,11 +2,13 @@
 
 ## Automated checks
 
-Local checks ran on Linux x86-64. The default suite, including subprocess tests against the installed executable, passed on Python 3.11, 3.12 and 3.15. The optional BGE check ran on Python 3.12. The full offline run with weights had **83 passes**. Ordinary installs run 82 tests and skip the real-model check when no directory is supplied. CI is configured for Linux, macOS and Windows. Local checks here do not certify those other platforms.
+Local checks ran on Linux x86-64. The default suite, including subprocess tests against the installed executable, passed on Python 3.11, 3.12 and 3.15. The optional BGE check ran on Python 3.12. The full offline run with weights had **83 passes**. The [release CI run](https://github.com/faridahmadkan/retrysift/actions/runs/52666307297) passed on Linux, macOS and Windows with Python 3.11 and 3.15. CI excludes the real-model test, and Windows skips four POSIX-specific tests.
 
 The tests cover byte preservation in both directions, typed IDs, fragmentation, reversed replies, cancellation, lost observations, sensitive markers in database and sidecar bytes, stalled storage, early exits, interruption, concurrent registration, paired exclusions and changed fixture input. They also verify that the README demo comes from the installed executable.
 
-The local SDK check used `mcp==1.29.0` with protocol 2025-11-25. In two separate sessions the client initialized the server, listed `read_note` and `create_note`, and attempted a read. The first run ended with a missing file. In the second, the client created the disposable note and a retry returned the expected content. The scripted harness declared one failure and one success. A third-party settings library emitted a warning about a type annotation in the local SDK environment. The protocol and outcome assertions passed.
+The original SDK check used `mcp==1.29.0` with protocol 2025-11-25. In two separate sessions the client initialized the server, listed `read_note` and `create_note`, and attempted a read. The first run ended with a missing file. In the second, the client created the disposable note and a retry returned the expected content. The scripted harness declared one failure and one success.
+
+The updated example on `main` was tested offline against the 0.1.0 wheel with MCP SDK versions 1.29.0, 1.30.0 and 2.4.1. Each used protocol 2025-11-25 and produced the expected outcomes without warnings. The two Linux CI jobs exercise the installed wheel with SDK 1.30.0 on Python 3.11 and SDK 2.4.1 on Python 3.15.
 
 ### Reproducing offline checks
 

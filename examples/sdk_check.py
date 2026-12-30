@@ -36,20 +36,24 @@ async def attempt(directory: str, rid: str, recover: bool) -> bool:
         env={"RETRYSIFT_HOME": directory},
     )
     async with stdio_client(params) as (read, write), ClientSession(read, write) as session:
-        info = await session.initialize()
+        # The SDK changed Python attribute names in v2. The MCP wire names are stable.
+        async def call(name: str) -> dict:
+            result = await session.call_tool(name, {})
+            return result.model_dump(by_alias=True)
+
+        info = (await session.initialize()).model_dump(by_alias=True)
         tools = await session.list_tools()
         names = {tool.name for tool in tools.tools}
         assert names == {"read_note", "create_note"}
-        print(f"MCP {info.protocolVersion} · {', '.join(sorted(names))}")
-        error = await session.call_tool("read_note", {})
-        assert error.isError
+        print(f"MCP {info['protocolVersion']} · {', '.join(sorted(names))}")
+        error = await call("read_note")
+        assert error["isError"]
         if not recover:
             return False
-        created = await session.call_tool("create_note", {})
-        assert not created.isError
-        retry = await session.call_tool("read_note", {})
-        ok = not retry.isError and retry.content[0].text == "example"
-    return ok
+        created = await call("create_note")
+        assert not created["isError"]
+        retry = await call("read_note")
+        return not retry["isError"] and retry["content"][0]["text"] == "example"
 
 
 async def exercise(directory: str) -> None:

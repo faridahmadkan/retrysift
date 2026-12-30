@@ -7,9 +7,17 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from mcp import types
-from mcp.server.fastmcp import FastMCP
 
-server = FastMCP("notes", log_level="WARNING")
+try:
+    from mcp.server import MCPServer
+except ImportError:  # SDK 1.x
+    from mcp.server.fastmcp import FastMCP as MCPServer
+    from mcp.server.fastmcp.server import Settings
+
+    # In 1.29.0, the settings model still has a forward reference to FastMCP.
+    Settings.model_rebuild()
+
+server = MCPServer("notes", log_level="WARNING")
 sandbox = TemporaryDirectory()
 note = Path(sandbox.name) / "note.txt"
 

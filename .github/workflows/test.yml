@@ -10,6 +10,13 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
         python: ["3.11", "3.15"]
+        include:
+          - os: ubuntu-latest
+            python: "3.11"
+            mcp: "1.30.0"
+          - os: ubuntu-latest
+            python: "3.15"
+            mcp: "2.4.1"
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     env:
@@ -26,3 +33,13 @@ jobs:
       - run: python -m ruff format --check .
       - run: python -m pytest -q -m "not real_model"
       - run: python scripts/check_release.py
+      - name: Check the installed wheel with MCP SDK ${{ matrix.mcp }}
+        if: matrix.mcp
+        env:
+          MCP_VERSION: ${{ matrix.mcp }}
+        run: |
+          python -m venv "$RUNNER_TEMP/mcp"
+          . "$RUNNER_TEMP/mcp/bin/activate"
+          python -m pip install dist/*.whl "mcp==$MCP_VERSION"
+          python -m pip check
+          python scripts/deny_network.py python examples/sdk_check.py
