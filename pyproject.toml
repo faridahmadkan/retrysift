@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "retrysift"
+version = "0.1.0"
+description = "Find recurring MCP tool failures and measure retries and paired task outcomes locally."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+semantic = ["sentence-transformers>=5.1,<6", "transformers>=4.46,<5"]
+dev = ["pytest>=8", "pytest-timeout>=2.3", "ruff>=0.11", "build>=1.2"]
+
+[project.scripts]
+retrysift = "retrysift.cli:main"
+
+[tool.setuptools.package-data]
+retrysift = ["sessions_sample.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+timeout = 20
+markers = ["real_model: requires a trusted local BGE model and the semantic extra"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]

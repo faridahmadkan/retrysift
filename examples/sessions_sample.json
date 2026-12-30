@@ -1,0 +1,896 @@
+[
+  {
+    "id": "A01",
+    "case": "01",
+    "prompt": "v1",
+    "model": "sample",
+    "setup": "local",
+    "server": "workspace",
+    "outcome": "failed",
+    "calls": [
+      {
+        "tool": "run_tests",
+        "args": {
+          "suite": "unit"
+        },
+        "result": {
+          "isError": true,
+          "content": [
+            {
+              "type": "text",
+              "text": "ModuleNotFoundError: synthetic"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "A02",
+    "case": "02",
+    "prompt": "v1",
+    "model": "sample",
+    "setup": "local",
+    "server": "workspace",
+    "outcome": "failed",
+    "calls": [
+      {
+        "tool": "run_tests",
+        "args": {
+          "suite": "unit"
+        },
+        "result": {
+          "isError": true,
+          "content": [
+            {
+              "type": "text",
+              "text": "ModuleNotFoundError: synthetic"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "A03",
+    "case": "03",
+    "prompt": "v1",
+    "model": "sample",
+    "setup": "local",
+    "server": "workspace",
+    "outcome": "failed",
+    "calls": [
+      {
+        "tool": "run_tests",
+        "args": {
+          "suite": "unit"
+        },
+        "result": {
+          "isError": true,
+          "content": [
+            {
+              "type": "text",
+              "text": "ModuleNotFoundError: synthetic"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "A04",
+    "case": "04",
+    "prompt": "v1",
+    "model": "sample",
+    "setup": "local",
+    "server": "workspace",
+    "outcome": "failed",
+    "calls": [
+      {
+        "tool": "run_tests",
+        "args": {
+          "suite": "unit"
+        },
+        "result": {
+          "isError": true,
+          "content": [
+            {
+              "type": "text",
+              "text": "ModuleNotFoundError: synthetic"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "A05",
+    "case": "05",
+    "prompt": "v1",
+    "model": "sample",
+    "setup": "local",
+    "server": "workspace",
+    "outcome": "failed",
+    "calls": [
+      {
+        "tool": "run_tests",
+        "args": {
+          "suite": "unit"
+        },
+        "result": {
+          "isError": true,
+          "content": [
+            {
+              "type": "text",
+              "text": "ModuleNotFoundError: synthetic"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "A06",
+    "case": "06",
+    "prompt": "v1",
+    "model": "sample",
+    "setup": "local",
+    "server": "workspace",
+    "outcome": "success",
+    "calls": [
+      {
+        "tool": "run_tests",
+        "args": {
+          "suite": "unit"
+        },
+        "result": {
+          "isError": true,
+          "content": [
+            {
+              "type": "text",
+              "text": "ModuleNotFoundError: synthetic"
+            }
+          ]
+        }
+      },
+      {
+        "tool": "edit_file",
+        "args": {
+          "name": "sample"
+        },
+        "result": {
+          "content": []
+        }
+      },
+      {
+        "tool": "run_tests",
+        "args": {
+          "suite": "unit"
+        },
+        "result": {
+          "content": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "A07",
+    "case": "07",
+    "prompt": "v1",
+    "model": "sample",
+    "setup": "local",
+    "server": "workspace",
+    "outcome": "success",
+    "calls": [
+      {
+        "tool": "fetch_docs",
+        "args": {
+          "topic": "example"
+        },
+        "result": {
+          "isError": true,
+          "content": [
+            {
+              "type": "text",
+              "text": "TimeoutError: synthetic"
+            }
+          ]
+        }
+      },
+      {
+        "tool": "fetch_docs",
+        "args": {
+          "topic": "example"
+        },
+        "result": {
+          "isError": true,
+          "content": [
+            {
+              "type": "text",
+              "text": "TimeoutError: synthetic"
+            }
+          ]
+        }
+      },
+      {
+        "tool": "fetch_docs",
+        "args": {
+          "topic": "example"
+        },
+        "result": {
+          "isError": true,
+          "content": [
+            {
+              "type": "text",
+              "text": "TimeoutError: synthetic"
+            }
+          ]
+        }
+      },
+      {
+        "tool": "fetch_docs",
+        "args": {
+          "topic": "example"
+        },
+        "result": {
+          "content": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "A08",
+    "case": "08",
+    "prompt": "v1",
+    "model": "sample",
+    "setup": "local",
+    "server": "workspace",
+    "outcome": "success",
+    "calls": [
+      {
+        "tool": "fetch_docs",
+        "args": {
+          "topic": "example"
+        },
+        "result": {
+          "isError": true,
+          "content": [
+            {
+              "type": "text",
+              "text": "TimeoutError: synthetic"
+            }
+          ]
+        }
+      },
+      {
+        "tool": "fetch_docs",
+        "args": {
+          "topic": "example"
+        },
+        "result": {
+          "isError": true,
+          "content": [
+            {
+              "type": "text",
+              "text": "TimeoutError: synthetic"
+            }
+          ]
+        }
+      },
+      {
+        "tool": "fetch_docs",
+        "args": {
+          "topic": "example"
+        },
+        "result": {
+          "isError": true,
+          "content": [
+            {
+              "type": "text",
+              "text": "TimeoutError: synthetic"
+            }
+          ]
+        }
+      },
+      {
+        "tool": "fetch_docs",
+        "args": {
+          "topic": "example"
+        },
+        "result": {
+          "content": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "A09",
+    "case": "09",
+    "prompt": "v1",
+    "model": "sample",
+    "setup": "local",
+    "server": "workspace",
+    "outcome": "success",
+    "calls": [
+      {
+        "tool": "fetch_docs",
+        "args": {
+          "topic": "example"
+        },
+        "result": {
+          "isError": true,
+          "content": [
+            {
+              "type": "text",
+              "text": "TimeoutError: synthetic"
+            }
+          ]
+        }
+      },
+      {
+        "tool": "fetch_docs",
+        "args": {
+          "topic": "example"
+        },
+        "result": {
+          "content": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "A10",
+    "case": "10",
+    "prompt": "v1",
+    "model": "sample",
+    "setup": "local",
+    "server": "workspace",
+    "outcome": "success",
+    "calls": [
+      {
+        "tool": "fetch_docs",
+        "args": {
+          "topic": "example"
+        },
+        "result": {
+          "isError": true,
+          "content": [
+            {
+              "type": "text",
+              "text": "TimeoutError: synthetic"
+            }
+          ]
+        }
+      },
+      {
+        "tool": "fetch_docs",
+        "args": {
+          "topic": "example"
+        },
+        "result": {
+          "content": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "A11",
+    "case": "11",
+    "prompt": "v1",
+    "model": "sample",
+    "setup": "local",
+    "server": "workspace",
+    "outcome": "success",
+    "calls": [
+      {
+        "tool": "write_file",
+        "args": {
+          "name": "sample"
+        },
+        "result": {
+          "isError": true,
+          "content": [
+            {
+              "type": "text",
+              "text": "FileNotFoundError: synthetic"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "A12",
+    "case": "12",
+    "prompt": "v1",
+    "model": "sample",
+    "setup": "local",
+    "server": "workspace",
+    "outcome": "success",
+    "calls": [
+      {
+        "tool": "write_file",
+        "args": {
+          "name": "sample"
+        },
+        "result": {
+          "isError": true,
+          "content": [
+            {
+              "type": "text",
+              "text": "FileNotFoundError: synthetic"
+            }
+          ]
+        }
+      },
+      {
+        "tool": "create_directory",
+        "args": {
+          "name": "output"
+        },
+        "result": {
+          "content": []
+        }
+      },
+      {
+        "tool": "write_file",
+        "args": {
+          "name": "sample"
+        },
+        "result": {
+          "content": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "B01",
+    "case": "01",
+    "prompt": "v2",
+    "model": "sample",
+    "setup": "local",
+    "server": "workspace",
+    "outcome": "failed",
+    "calls": [
+      {
+        "tool": "run_tests",
+        "args": {
+          "suite": "unit"
+        },
+        "result": {
+          "isError": true,
+          "content": [
+            {
+              "type": "text",
+              "text": "ModuleNotFoundError: synthetic"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "B02",
+    "case": "02",
+    "prompt": "v2",
+    "model": "sample",
+    "setup": "local",
+    "server": "workspace",
+    "outcome": "success",
+    "calls": [
+      {
+        "tool": "run_tests",
+        "args": {
+          "suite": "unit"
+        },
+        "result": {
+          "isError": true,
+          "content": [
+            {
+              "type": "text",
+              "text": "ModuleNotFoundError: synthetic"
+            }
+          ]
+        }
+      },
+      {
+        "tool": "edit_file",
+        "args": {
+          "name": "sample"
+        },
+        "result": {
+          "content": []
+        }
+      },
+      {
+        "tool": "run_tests",
+        "args": {
+          "suite": "unit"
+        },
+        "result": {
+          "content": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "B03",
+    "case": "03",
+    "prompt": "v2",
+    "model": "sample",
+    "setup": "local",
+    "server": "workspace",
+    "outcome": "success",
+    "calls": [
+      {
+        "tool": "run_tests",
+        "args": {
+          "suite": "unit"
+        },
+        "result": {
+          "content": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "B04",
+    "case": "04",
+    "prompt": "v2",
+    "model": "sample",
+    "setup": "local",
+    "server": "workspace",
+    "outcome": "success",
+    "calls": [
+      {
+        "tool": "run_tests",
+        "args": {
+          "suite": "unit"
+        },
+        "result": {
+          "content": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "B05",
+    "case": "05",
+    "prompt": "v2",
+    "model": "sample",
+    "setup": "local",
+    "server": "workspace",
+    "outcome": "success",
+    "calls": [
+      {
+        "tool": "fetch_docs",
+        "args": {
+          "topic": "example"
+        },
+        "result": {
+          "isError": true,
+          "content": [
+            {
+              "type": "text",
+              "text": "TimeoutError: synthetic"
+            }
+          ]
+        }
+      },
+      {
+        "tool": "fetch_docs",
+        "args": {
+          "topic": "example"
+        },
+        "result": {
+          "content": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "B06",
+    "case": "06",
+    "prompt": "v2",
+    "model": "sample",
+    "setup": "local",
+    "server": "workspace",
+    "outcome": "success",
+    "calls": [
+      {
+        "tool": "fetch_docs",
+        "args": {
+          "topic": "example"
+        },
+        "result": {
+          "isError": true,
+          "content": [
+            {
+              "type": "text",
+              "text": "TimeoutError: synthetic"
+            }
+          ]
+        }
+      },
+      {
+        "tool": "fetch_docs",
+        "args": {
+          "topic": "example"
+        },
+        "result": {
+          "content": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "B07",
+    "case": "07",
+    "prompt": "v2",
+    "model": "sample",
+    "setup": "local",
+    "server": "workspace",
+    "outcome": "success",
+    "calls": [
+      {
+        "tool": "fetch_docs",
+        "args": {
+          "topic": "example"
+        },
+        "result": {
+          "isError": true,
+          "content": [
+            {
+              "type": "text",
+              "text": "TimeoutError: synthetic"
+            }
+          ]
+        }
+      },
+      {
+        "tool": "fetch_docs",
+        "args": {
+          "topic": "example"
+        },
+        "result": {
+          "isError": true,
+          "content": [
+            {
+              "type": "text",
+              "text": "TimeoutError: synthetic"
+            }
+          ]
+        }
+      },
+      {
+        "tool": "fetch_docs",
+        "args": {
+          "topic": "example"
+        },
+        "result": {
+          "isError": true,
+          "content": [
+            {
+              "type": "text",
+              "text": "TimeoutError: synthetic"
+            }
+          ]
+        }
+      },
+      {
+        "tool": "fetch_docs",
+        "args": {
+          "topic": "example"
+        },
+        "result": {
+          "content": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "B08",
+    "case": "08",
+    "prompt": "v2",
+    "model": "sample",
+    "setup": "local",
+    "server": "workspace",
+    "outcome": "success",
+    "calls": [
+      {
+        "tool": "fetch_docs",
+        "args": {
+          "topic": "example"
+        },
+        "result": {
+          "isError": true,
+          "content": [
+            {
+              "type": "text",
+              "text": "TimeoutError: synthetic"
+            }
+          ]
+        }
+      },
+      {
+        "tool": "fetch_docs",
+        "args": {
+          "topic": "example"
+        },
+        "result": {
+          "isError": true,
+          "content": [
+            {
+              "type": "text",
+              "text": "TimeoutError: synthetic"
+            }
+          ]
+        }
+      },
+      {
+        "tool": "fetch_docs",
+        "args": {
+          "topic": "example"
+        },
+        "result": {
+          "isError": true,
+          "content": [
+            {
+              "type": "text",
+              "text": "TimeoutError: synthetic"
+            }
+          ]
+        }
+      },
+      {
+        "tool": "fetch_docs",
+        "args": {
+          "topic": "example"
+        },
+        "result": {
+          "content": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "B09",
+    "case": "09",
+    "prompt": "v2",
+    "model": "sample",
+    "setup": "local",
+    "server": "workspace",
+    "outcome": "success",
+    "calls": [
+      {
+        "tool": "fetch_docs",
+        "args": {
+          "topic": "example"
+        },
+        "result": {
+          "isError": true,
+          "content": [
+            {
+              "type": "text",
+              "text": "TimeoutError: synthetic"
+            }
+          ]
+        }
+      },
+      {
+        "tool": "fetch_docs",
+        "args": {
+          "topic": "example"
+        },
+        "result": {
+          "content": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "B10",
+    "case": "10",
+    "prompt": "v2",
+    "model": "sample",
+    "setup": "local",
+    "server": "workspace",
+    "outcome": "success",
+    "calls": [
+      {
+        "tool": "fetch_docs",
+        "args": {
+          "topic": "example"
+        },
+        "result": {
+          "isError": true,
+          "content": [
+            {
+              "type": "text",
+              "text": "TimeoutError: synthetic"
+            }
+          ]
+        }
+      },
+      {
+        "tool": "fetch_docs",
+        "args": {
+          "topic": "example"
+        },
+        "result": {
+          "content": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "B11",
+    "case": "11",
+    "prompt": "v2",
+    "model": "sample",
+    "setup": "local",
+    "server": "workspace",
+    "outcome": "success",
+    "calls": [
+      {
+        "tool": "write_file",
+        "args": {
+          "name": "sample"
+        },
+        "result": {
+          "isError": true,
+          "content": [
+            {
+              "type": "text",
+              "text": "FileNotFoundError: synthetic"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "B12",
+    "case": "12",
+    "prompt": "v2",
+    "model": "sample",
+    "setup": "local",
+    "server": "workspace",
+    "outcome": "failed",
+    "calls": [
+      {
+        "tool": "write_file",
+        "args": {
+          "name": "sample"
+        },
+        "result": {
+          "isError": true,
+          "content": [
+            {
+              "type": "text",
+              "text": "FileNotFoundError: synthetic"
+            }
+          ]
+        }
+      },
+      {
+        "tool": "create_directory",
+        "args": {
+          "name": "output"
+        },
+        "result": {
+          "content": []
+        }
+      },
+      {
+        "tool": "write_file",
+        "args": {
+          "name": "sample"
+        },
+        "result": {
+          "content": []
+        }
+      }
+    ]
+  }
+]
