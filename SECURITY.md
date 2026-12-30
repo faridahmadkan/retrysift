@@ -6,6 +6,6 @@ Use owner-only storage on a local filesystem. Avoid shared or synchronized direc
 
 ## Reporting a suspected vulnerability
 
-Do not post sensitive details in a public issue. Use a private maintainer channel, such as a repository's private vulnerability reporting feature when available. This source distribution does not assume a public repository or a monitored security mailbox. If no private channel exists, request one without posting the details.
+Do not post sensitive details in a public issue. Contact [Farid Ahmad Khan](https://faridahmad.com/) privately. Use GitHub’s private vulnerability reporting feature if it is available on the [official repository](https://github.com/faridahmadkan/retrysift/security). If you need a private channel, request one without disclosing the vulnerability.
 
 Include version, OS, a minimal synthetic reproduction, expected behavior, observed impact and any safe mitigation. Replace any real secret with a unique dummy value. Do not send database files, sidecars, real tokens, full logs or client configuration. If a credential may have been exposed, follow your organization's incident and rotation procedures.

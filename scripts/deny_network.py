@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Farid Ahmad Khan
+# SPDX-License-Identifier: Apache-2.0
+
 """Linux test helper. Deny IPv4/IPv6 socket creation in a test process tree."""
 
 import ctypes

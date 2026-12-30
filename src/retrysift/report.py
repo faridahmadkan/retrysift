@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Farid Ahmad Khan
+# SPDX-License-Identifier: Apache-2.0
+
 """Terminal views of the same dictionaries returned by --json."""
 
 from __future__ import annotations

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Farid Ahmad Khan
+# SPDX-License-Identifier: Apache-2.0
+
 """Offline complete-link grouping of already sanitized, unclassified failures."""
 
 from __future__ import annotations

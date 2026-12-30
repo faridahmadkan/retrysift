@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Farid Ahmad Khan
+# SPDX-License-Identifier: Apache-2.0
+
 import json
 from pathlib import Path
 

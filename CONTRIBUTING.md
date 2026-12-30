@@ -1,5 +1,7 @@
 # Contributing to RetrySift
 
+The [official repository](https://github.com/faridahmadkan/retrysift) is maintained by [Farid Ahmad Khan](https://faridahmad.com/). Contributions are welcome under the [Apache License 2.0](LICENSE).
+
 From a source checkout, create and activate a Python 3.11+ virtual environment. Then run
 
 ```sh

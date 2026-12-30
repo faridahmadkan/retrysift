@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Farid Ahmad Khan
+# SPDX-License-Identifier: Apache-2.0
+
 """SQLite boundary. Each writer owns its connection, including the observer."""
 
 from __future__ import annotations

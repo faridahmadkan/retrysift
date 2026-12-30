@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Farid Ahmad Khan
+# SPDX-License-Identifier: Apache-2.0
+
 """Passive, bounded JSON-RPC observer. No response bodies or request IDs escape it."""
 
 from __future__ import annotations

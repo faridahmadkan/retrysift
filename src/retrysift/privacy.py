@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Farid Ahmad Khan
+# SPDX-License-Identifier: Apache-2.0
+
 """Only send validated labels, categories and closed-vocabulary summaries to disk."""
 
 from __future__ import annotations

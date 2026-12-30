@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Farid Ahmad Khan
+# SPDX-License-Identifier: Apache-2.0
+
 """Two byte pumps and a single SQLite consumer with bounded, lossy observation."""
 
 from __future__ import annotations

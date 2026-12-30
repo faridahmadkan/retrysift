@@ -1,0 +1,50 @@
+name: Publish to PyPI
+on:
+  workflow_dispatch:
+    inputs:
+      manifest_sha256:
+        description: SHA-256 of the reviewed SHA256SUMS file for the selected release tag
+        type: string
+        required: true
+      publish:
+        description: Publish the verified files to PyPI (leave unchecked to verify only)
+        type: boolean
+        default: false
+
+permissions: {}
+concurrency: pypi-${{ github.ref }}
+
+jobs:
+  release:
+    if: github.repository == 'faridahmadkan/retrysift' && github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Verify the selected GitHub release and its two distributions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED: ${{ inputs.manifest_sha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || {
+            echo "::error::Select a release tag such as v0.1.0 under Run workflow."
+            exit 1
+          }
+          [[ "$EXPECTED" =~ ^[a-f0-9]{64}$ ]]
+          version="${GITHUB_REF_NAME#v}"
+          wheel="retrysift-${version}-py3-none-any.whl"
+          source="retrysift-${version}.tar.gz"
+          gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --pattern SHA256SUMS --pattern "$wheel" --pattern "$source"
+          printf '%s  SHA256SUMS\n' "$EXPECTED" | sha256sum --check -
+          sha256sum "$wheel" "$source" | cmp - SHA256SUMS
+          mkdir dist
+          mv "$wheel" "$source" dist/
+      - name: Upload the verified release through PyPI Trusted Publishing
+        if: inputs.publish
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086

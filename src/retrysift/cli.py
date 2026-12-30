@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Farid Ahmad Khan
+# SPDX-License-Identifier: Apache-2.0
+
 """Command dispatch. Only the wrapped child writes to stdout during proxying."""
 
 from __future__ import annotations
@@ -37,6 +40,10 @@ def parser() -> Parser:
         prog="retrysift",
         allow_abbrev=False,
         description="Find repeated MCP tool failures and check which retries worked.",
+        epilog=(
+            "RetrySift by Farid Ahmad Khan · https://faridahmad.com/ · "
+            "https://github.com/faridahmadkan/retrysift"
+        ),
     )
     result.add_argument("--version", action="version", version="%(prog)s 0.1.0")
     commands = result.add_subparsers(dest="command", required=True)

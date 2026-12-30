@@ -1,15 +1,44 @@
+# SPDX-FileCopyrightText: 2026 Farid Ahmad Khan
+# SPDX-License-Identifier: Apache-2.0
+
 """Build local release files and smoke-test the wheel away from the source tree."""
 
+import hashlib
 import json
 import os
 import sqlite3
 import subprocess
 import sys
+import tarfile
 import tempfile
+import tomllib
 import venv
+from email.parser import BytesParser
 from pathlib import Path
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def verify_metadata(wheel: Path, sdist: Path) -> str:
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    version = project["version"]
+    name = f"retrysift-{version}"
+    dist_info = f"{name}.dist-info"
+    with ZipFile(wheel) as archive, tarfile.open(sdist) as source:
+        metadata = BytesParser().parsebytes(archive.read(f"{dist_info}/METADATA"))
+        assert metadata["Name"] == project["name"] and metadata["Version"] == version
+        assert metadata["Author"] == metadata["Maintainer"] == "Farid Ahmad Khan"
+        assert metadata["License-Expression"] == "Apache-2.0"
+        assert set(metadata.get_all("License-File")) == {"LICENSE", "NOTICE"}
+        assert "Author website, https://faridahmad.com/" in metadata.get_all("Project-URL")
+        for filename in ("LICENSE", "NOTICE", "CITATION.cff", "CHANGELOG.md"):
+            expected = (ROOT / filename).read_bytes()
+            member = source.extractfile(f"{name}/{filename}")
+            assert member is not None and member.read() == expected
+            if filename in ("LICENSE", "NOTICE"):
+                assert archive.read(f"{dist_info}/licenses/{filename}") == expected
+    return version
 
 
 def check() -> None:
@@ -21,6 +50,7 @@ def check() -> None:
         )
         (wheel,) = out.glob("*.whl")
         (sdist,) = out.glob("*.tar.gz")
+        version = verify_metadata(wheel, sdist)
         target = work / "test-env"
         venv.EnvBuilder(with_pip=True).create(target)
         scripts = target / ("Scripts" if os.name == "nt" else "bin")
@@ -38,6 +68,8 @@ def check() -> None:
 
         run(python, "-m", "pip", "install", "--no-index", "--no-deps", wheel)
         run(python, "-m", "pip", "check")
+        assert run(cli, "--version").decode().strip() == f"retrysift {version}"
+        assert b"faridahmad.com" in run(cli, "--help")
         demo = json.loads(run(cli, "demo", "--json"))
         assert demo["analysis"]["total"] == 24 and demo["comparison"]["matched"] == 12
         assert b"Task failed" in run(cli, "demo", "--show", "B12")
@@ -55,8 +87,12 @@ def check() -> None:
             db.close()
         dest = ROOT / "dist"
         dest.mkdir(exist_ok=True)
+        checksums = []
         for path in (wheel, sdist):
-            (dest / path.name).write_bytes(path.read_bytes())
+            content = path.read_bytes()
+            (dest / path.name).write_bytes(content)
+            checksums.append(f"{hashlib.sha256(content).hexdigest()}  {path.name}\n")
+        (dest / "SHA256SUMS").write_bytes("".join(checksums).encode("ascii"))
         print(f"Verified {wheel.name} and built {sdist.name}. Local files only.")
 
 

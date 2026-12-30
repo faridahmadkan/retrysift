@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Farid Ahmad Khan
+# SPDX-License-Identifier: Apache-2.0
+
 """Feed a packaged, synthetic transcript through the actual observer and store."""
 
 from __future__ import annotations

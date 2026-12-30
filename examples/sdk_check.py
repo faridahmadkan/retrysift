@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Farid Ahmad Khan
+# SPDX-License-Identifier: Apache-2.0
+
 """End-to-end SDK exercise with no changes to the user's captures."""
 
 import asyncio

@@ -1,16 +1,42 @@
 [build-system]
-requires = ["setuptools>=77"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "retrysift"
 version = "0.1.0"
-description = "Find recurring MCP tool failures and measure retries and paired task outcomes locally."
+description = "Find recurring MCP tool failures, trace retries and compare matched agent runs locally."
+authors = [{name = "Farid Ahmad Khan"}]
+maintainers = [{name = "Farid Ahmad Khan"}]
+keywords = ["mcp", "ai-agents", "tool-calls", "retries", "prompt-evaluation", "sqlite", "cli"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Software Development :: Debuggers",
+    "Topic :: Software Development :: Testing",
+]
 readme = "README.md"
 license = "Apache-2.0"
-license-files = ["LICENSE"]
+license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.11"
 dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/faridahmadkan/retrysift"
+"Author website" = "https://faridahmad.com/"
+Repository = "https://github.com/faridahmadkan/retrysift"
+Documentation = "https://github.com/faridahmadkan/retrysift#readme"
+Issues = "https://github.com/faridahmadkan/retrysift/issues"
+Changelog = "https://github.com/faridahmadkan/retrysift/blob/main/CHANGELOG.md"
+Releases = "https://github.com/faridahmadkan/retrysift/releases"
+"Security policy" = "https://github.com/faridahmadkan/retrysift/security/policy"
 
 [project.optional-dependencies]
 semantic = ["sentence-transformers>=5.1,<6", "transformers>=4.46,<5"]

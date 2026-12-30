@@ -1,19 +1,25 @@
 # RetrySift
 
+[![Tests](https://github.com/faridahmadkan/retrysift/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/faridahmadkan/retrysift/actions/workflows/test.yml)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776ab)](https://github.com/faridahmadkan/retrysift/blob/main/pyproject.toml)
+[![Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-196b51)](https://github.com/faridahmadkan/retrysift/blob/main/LICENSE)
+
 Find the errors your agent keeps hitting. See which retries work. Measure what changed after a prompt edit.
 
 RetrySift is a local command-line tool for MCP stdio servers. It counts distinct affected tasks, links each pattern to the calls that support it, and keeps a successful tool retry separate from the task's final outcome.
 
+Created and maintained by **[Farid Ahmad Khan](https://faridahmad.com/)** · [Official repository](https://github.com/faridahmadkan/retrysift) · [Releases](https://github.com/faridahmadkan/retrysift/releases) · [Report an issue](https://github.com/faridahmadkan/retrysift/issues)
+
 ## Try it in two commands
 
-From the checkout in a fresh Python 3.11+ virtual environment, run
+In a fresh Python 3.11+ virtual environment, install the first release and run the demo.
 
 ```sh
-python -m pip install .
+python -m pip install https://github.com/faridahmadkan/retrysift/releases/download/v0.1.0/retrysift-0.1.0-py3-none-any.whl
 retrysift demo
 ```
 
-The default install uses only the Python standard library at runtime. This is actual output from the bundled synthetic experiment.
+From a source checkout, use `python -m pip install .` instead. The default install uses only the Python standard library at runtime. The bundled synthetic experiment produces the following output.
 
 ```text
 RetrySift · Synthetic demo · 24 runs · 12 matched tasks
@@ -44,7 +50,7 @@ Inspect the regression with retrysift demo --show B12
 retrysift demo --show B12
 ```
 
-The demo uses a temporary database, the same observer and the same analysis functions as real traffic. It leaves your captures alone. See the [50 synthetic calls](examples/sessions_sample.json) and [validation notes](docs/validation.md).
+The demo uses a temporary database, the same observer and the same analysis functions as real traffic. It leaves your captures alone. See the [50 synthetic calls](https://github.com/faridahmadkan/retrysift/blob/main/examples/sessions_sample.json) and [validation notes](https://github.com/faridahmadkan/retrysift/blob/main/docs/validation.md).
 
 ## Use it with a server
 
@@ -58,7 +64,7 @@ The host sends and receives the original bytes. The child inherits stderr. Retry
 
 ### A complete local example
 
-The example server uses the Python MCP SDK, installed separately for this example. The scripted client initializes it, lists tools, reads a missing note, and tests a second strategy that creates the note and retries. A content check supplies the declared task outcome. No language model runs. Both the note and captures live in temporary directories.
+The [example server](https://github.com/faridahmadkan/retrysift/tree/main/examples) uses the Python MCP SDK. Run these commands from the repository root. The scripted client initializes it, lists tools, reads a missing note, and tests a second strategy that creates the note and retries. A content check supplies the declared task outcome. No language model runs. Both the note and captures live in temporary directories.
 
 ```sh
 python -m pip install "mcp==1.29.0"
@@ -134,7 +140,7 @@ retrysift compare v1 v2
 - **Support** counts a run once per pattern. Standalone connections have their own denominator. Results are sorted by unresolved count, then affected count. Singletons are counted separately. Fewer than five affected units is low support.
 - **Comparison** uses one eligible run on each side per exact case, model and setup. Missing labels, duplicates, incomplete observations, unknown outcomes and unmatched cases are reported as exclusions. Clean runs count. Paired differences are descriptive. They do not establish causation.
 
-See [counting and storage details](docs/method.md) for ordering, evidence, limits and JSON fields. [Optional semantic grouping](docs/semantic.md) can combine similar, approved error phrases after redacted capture. Exact matching remains available without a model.
+See [counting and storage details](https://github.com/faridahmadkan/retrysift/blob/main/docs/method.md) for ordering, evidence, limits and JSON fields. [Optional semantic grouping](https://github.com/faridahmadkan/retrysift/blob/main/docs/semantic.md) can combine similar, approved error phrases after redacted capture. Exact matching remains available without a model.
 
 ## Privacy and limits
 
@@ -152,4 +158,8 @@ To remove the data, stop every proxy and close readers. Check which directory is
 
 ## Development
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and the [release checklist](docs/release.md). Licensed under [Apache-2.0](LICENSE).
+Read the [contributing guide](https://github.com/faridahmadkan/retrysift/blob/main/CONTRIBUTING.md), [security policy](https://github.com/faridahmadkan/retrysift/blob/main/SECURITY.md) and [release checklist](https://github.com/faridahmadkan/retrysift/blob/main/docs/release.md). See the [changelog](https://github.com/faridahmadkan/retrysift/blob/main/CHANGELOG.md) for release notes.
+
+## License and attribution
+
+Copyright © 2026 [Farid Ahmad Khan](https://faridahmad.com/). RetrySift is distributed under the [Apache License 2.0](https://github.com/faridahmadkan/retrysift/blob/main/LICENSE). See [NOTICE](https://github.com/faridahmadkan/retrysift/blob/main/NOTICE) for attribution and [CITATION.cff](https://github.com/faridahmadkan/retrysift/blob/main/CITATION.cff) for a software citation.

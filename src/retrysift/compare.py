@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Farid Ahmad Khan
+# SPDX-License-Identifier: Apache-2.0
+
 """Pair declared outcomes on equal case, model and setup before computing metrics."""
 
 from __future__ import annotations

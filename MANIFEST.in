@@ -1,4 +1,4 @@
-include CONTRIBUTING.md SECURITY.md
+include CHANGELOG.md CITATION.cff CONTRIBUTING.md SECURITY.md
 recursive-include tests *.py
 recursive-include scripts *.py
 recursive-include examples *.py *.json

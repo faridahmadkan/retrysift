@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Farid Ahmad Khan
+# SPDX-License-Identifier: Apache-2.0
+
 """Small labeled holdout for one imaginary tool/server. No threshold fitting."""
 
 import argparse

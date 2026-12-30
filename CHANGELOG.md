@@ -1,0 +1,13 @@
+# Changelog
+
+## [0.1.0] · 2026-12-30
+
+First public release of RetrySift for Python 3.11 and later.
+
+- Record MCP stdio tool calls in local SQLite storage with metadata-only capture by default.
+- Identify recurring failures, successful retries and possible retry loops. Follow each claim back to the run and call numbers.
+- Compare task outcomes across matched cases while tracking retries separately.
+- Explore 24 synthetic runs with `retrysift demo`. Inspect the recovered file write and failed task with `retrysift demo --show B12`.
+- Optionally group approved redacted error summaries with a local embedding model.
+
+[0.1.0]: https://github.com/faridahmadkan/retrysift/releases/tag/v0.1.0
