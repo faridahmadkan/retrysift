@@ -45,7 +45,7 @@ def parser() -> Parser:
             "https://github.com/faridahmadkan/retrysift"
         ),
     )
-    result.add_argument("--version", action="version", version="%(prog)s 0.1.0")
+    result.add_argument("--version", action="version", version="%(prog)s 0.1.1")
     commands = result.add_subparsers(dest="command", required=True)
 
     def sub(name: str, description: str, *, reporting: bool = False):

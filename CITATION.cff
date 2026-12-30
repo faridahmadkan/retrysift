@@ -6,8 +6,8 @@ authors:
   - family-names: Khan
     given-names: Farid Ahmad
     website: "https://faridahmad.com/"
-version: "0.1.0"
+version: "0.1.1"
 date-released: 2026-12-30
 license: Apache-2.0
 repository-code: "https://github.com/faridahmadkan/retrysift"
-url: "https://github.com/faridahmadkan/retrysift/releases/tag/v0.1.0"
+url: "https://github.com/faridahmadkan/retrysift/releases/tag/v0.1.1"

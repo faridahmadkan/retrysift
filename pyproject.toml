@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "retrysift"
-version = "0.1.0"
+version = "0.1.1"
 description = "Find recurring MCP tool failures, trace retries and compare matched agent runs locally."
 authors = [{name = "Farid Ahmad Khan"}]
 maintainers = [{name = "Farid Ahmad Khan"}]

@@ -1,4 +1,4 @@
-# Validation record for 0.1.0
+# RetrySift validation record
 
 ## Automated checks
 
@@ -8,7 +8,7 @@ The tests cover byte preservation in both directions, typed IDs, fragmentation, 
 
 The original SDK check used `mcp==1.29.0` with protocol 2025-11-25. In two separate sessions the client initialized the server, listed `read_note` and `create_note`, and attempted a read. The first run ended with a missing file. In the second, the client created the disposable note and a retry returned the expected content. The scripted harness declared one failure and one success.
 
-The updated example on `main` was tested offline against the 0.1.0 wheel with MCP SDK versions 1.29.0, 1.30.0 and 2.4.1. Each used protocol 2025-11-25 and produced the expected outcomes without warnings. The two Linux CI jobs exercise the installed wheel with SDK 1.30.0 on Python 3.11 and SDK 2.4.1 on Python 3.15.
+The example in 0.1.1 supports MCP SDK versions 1.29.0, 1.30.0 and 2.4.1. The two Linux CI jobs exercise the installed wheel with SDK 1.30.0 on Python 3.11 and SDK 2.4.1 on Python 3.15. Both must detect the unresolved read in the first session and the successful retry in the second.
 
 ### Reproducing offline checks
 
@@ -27,7 +27,7 @@ Install the example SDK separately. For the last two commands, prepare the [loca
 
 The bundled fixture contains 24 runs, 12 pairs and 50 calls. Tool evidence includes four possible loops and 22 retries. The paired task failure counts are 5/12 and 2/12. Four tasks improved, one regressed and seven were unchanged. The second strategy recorded two additional retries. B12 demonstrates why the task outcome must come from a separate evaluator. These are fixture checks, not a measured effect on a deployed agent.
 
-## Local latency
+## Local latency in 0.1.0
 
 One run on Linux 6.18.64 x86-64, glibc 2.41, CPython 3.12.16, SQLite 3.55.0. The script times one request and matching reply at a time over local pipes, after an initial ping. It excludes process startup, request construction, response parsing and shutdown. The child parses each request and immediately returns an empty success. The p95 is the nearest-rank percentile.
 

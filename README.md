@@ -74,7 +74,7 @@ python -m pip install "mcp==1.30.0"
 python examples/sdk_check.py
 ```
 
-The example on `main` also works with `mcp==2.4.1`. The SDK is optional. RetrySift itself needs no extra packages to proxy a server.
+The example in RetrySift 0.1.1 also works with `mcp==2.4.1`. The SDK is optional. RetrySift itself needs no extra packages to proxy a server.
 
 For a host that accepts an `mcpServers` configuration, use absolute paths to the two executables in your virtual environment and the example in your checkout. On Windows use the executables under `Scripts`. This configuration records standalone connections in the normal data directory.
 
