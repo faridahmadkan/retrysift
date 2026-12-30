@@ -1,5 +1,6 @@
 # RetrySift
 
+[![PyPI version](https://img.shields.io/pypi/v/retrysift.svg)](https://pypi.org/project/retrysift/)
 [![Tests](https://github.com/faridahmadkan/retrysift/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/faridahmadkan/retrysift/actions/workflows/test.yml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776ab)](https://github.com/faridahmadkan/retrysift/blob/main/pyproject.toml)
 [![Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-196b51)](https://github.com/faridahmadkan/retrysift/blob/main/LICENSE)
@@ -12,14 +13,16 @@ Created and maintained by **[Farid Ahmad Khan](https://faridahmad.com/)** · [Of
 
 ## Try it in two commands
 
-In a fresh Python 3.11+ virtual environment, install the first release and run the demo.
+In a Python 3.11+ virtual environment, install RetrySift from [PyPI](https://pypi.org/project/retrysift/) and run the demo.
 
 ```sh
-python -m pip install https://github.com/faridahmadkan/retrysift/releases/download/v0.1.0/retrysift-0.1.0-py3-none-any.whl
+python -m pip install retrysift
 retrysift demo
 ```
 
-From a source checkout, use `python -m pip install .` instead. The default install uses only the Python standard library at runtime. The bundled synthetic experiment produces the following output.
+The default install uses only the Python standard library at runtime. For offline installation, download the wheel and `SHA256SUMS` from [GitHub Releases](https://github.com/faridahmadkan/retrysift/releases). From a source checkout, run `python -m pip install .`.
+
+The bundled synthetic experiment produces the following output.
 
 ```text
 RetrySift · Synthetic demo · 24 runs · 12 matched tasks
