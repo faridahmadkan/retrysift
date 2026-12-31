@@ -11,6 +11,8 @@ RetrySift is a local command-line tool for MCP stdio servers. It counts distinct
 
 Created and maintained by **[Farid Ahmad Khan](https://faridahmad.com/)** · [Official website](https://retrysift.faridahmad.com/) · [Documentation](https://retrysift.faridahmad.com/docs/) · [Repository](https://github.com/faridahmadkan/retrysift) · [Releases](https://github.com/faridahmadkan/retrysift/releases) · [Report an issue](https://github.com/faridahmadkan/retrysift/issues)
 
+**[Try the interactive demo](https://retrysift.faridahmad.com/#demo)** — no installation required. Select **Trace a retry** to inspect synthetic run B12. The second file write succeeds. The task still fails.
+
 ## Try it in two commands
 
 In a Python 3.11+ virtual environment, install RetrySift from [PyPI](https://pypi.org/project/retrysift/) and run the demo.
