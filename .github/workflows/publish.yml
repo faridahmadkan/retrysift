@@ -1,15 +1,17 @@
 name: Publish to PyPI
 on:
-  release:
-    types: [published]
   workflow_dispatch:
     inputs:
+      release_tag:
+        description: Stable GitHub release tag, e.g. v1.2.3 (blank for a test build of main)
+        type: string
+        required: false
       manifest_sha256:
-        description: Optional SHA-256 of a published tag's SHA256SUMS (leave blank for a test build)
+        description: Optional SHA-256 of SHA256SUMS to reuse reviewed release files
         type: string
         required: false
       publish:
-        description: Recover a verified GitHub release on PyPI (requires its tag and checksum)
+        description: Publish this release to PyPI and attach verified files to GitHub
         type: boolean
         default: false
 
@@ -21,28 +23,50 @@ jobs:
     if: >-
       github.repository == 'faridahmadkan/retrysift' &&
       github.actor == github.repository_owner &&
-      (github.event_name == 'workflow_dispatch' ||
-       (github.event_name == 'release' && github.event.action == 'published' &&
-        !github.event.release.draft && !github.event.release.prerelease &&
-        github.ref_type == 'tag' && github.event.release.tag_name == github.ref_name))
+      github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: read
     outputs:
       artifact: ${{ steps.bundle.outputs.artifact-id }}
+      release_id: ${{ steps.target.outputs.release_id }}
     steps:
+      - name: Select a stable public release or rehearse from main
+        id: target
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release_tag }}
+          PUBLISH: ${{ inputs.publish }}
+          EXPECTED: ${{ inputs.manifest_sha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$TAG" ]]; then
+            if [[ "$PUBLISH" == true || -n "$EXPECTED" ]]; then
+              echo '::error::Supply a stable GitHub release tag to verify assets or publish.'
+              exit 1
+            fi
+            echo "ref=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          [[ "$TAG" =~ ^v[0-9]+[.][0-9]+[.][0-9]+$ ]] || { echo '::error::Expected vX.Y.Z'; exit 1; }
+          release=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG")
+          jq -e --arg tag "$TAG" '.tag_name == $tag and .draft == false and .prerelease == false' <<< "$release"
+          echo "release_id=$(jq -r .id <<< "$release")" >> "$GITHUB_OUTPUT"
+          echo "ref=refs/tags/$TAG" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ steps.target.outputs.ref }}
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      - name: Check the release tag and manual recovery inputs
+      - name: Match the release tag to the package and validate the optional manifest
         id: version
         env:
           EXPECTED: ${{ inputs.manifest_sha256 }}
-          RECOVER: ${{ inputs.publish }}
+          TAG: ${{ inputs.release_tag }}
         shell: bash
         run: |
           set -euo pipefail
@@ -51,13 +75,11 @@ jobs:
             echo "::error::Expected a stable X.Y.Z version in pyproject.toml."
             exit 1
           }
-          if [[ "$GITHUB_EVENT_NAME" == release || "$GITHUB_REF_TYPE" == tag || -n "$EXPECTED" || "$RECOVER" == true ]]; then
-            [[ "$GITHUB_REF" == "refs/tags/v$version" ]] || {
-              echo "::error::Select the stable tag v$version matching pyproject.toml."
-              exit 1
-            }
+          if [[ -n "$TAG" && "$TAG" != "v$version" ]]; then
+            echo "::error::Expected v$version matching pyproject.toml."
+            exit 1
           fi
-          if [[ -n "$EXPECTED" || "$RECOVER" == true ]]; then
+          if [[ -n "$EXPECTED" ]]; then
             [[ "$EXPECTED" =~ ^[a-f0-9]{64}$ ]] || {
               echo "::error::Manual recovery requires the reviewed SHA-256 of SHA256SUMS."
               exit 1
@@ -82,8 +104,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          gh release view "$GITHUB_REF_NAME" --json isDraft,isPrerelease | jq -e '.isDraft == false and .isPrerelease == false'
-          gh release download "$GITHUB_REF_NAME" --dir dist --pattern SHA256SUMS \
+          gh release view "v$VERSION" --json isDraft,isPrerelease | jq -e '.isDraft == false and .isPrerelease == false'
+          gh release download "v$VERSION" --dir dist --pattern SHA256SUMS \
             --pattern "retrysift-$VERSION-py3-none-any.whl" --pattern "retrysift-$VERSION.tar.gz"
           printf '%s  dist/SHA256SUMS\n' "$EXPECTED" | sha256sum --check -
       - name: Check the exact files for this version
@@ -110,7 +132,7 @@ jobs:
 
   assets:
     needs: prepare
-    if: github.event_name == 'release' && needs.prepare.outputs.artifact != ''
+    if: inputs.publish && inputs.manifest_sha256 == '' && needs.prepare.outputs.release_id != '' && needs.prepare.outputs.artifact != ''
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -123,12 +145,13 @@ jobs:
       - name: Attach and verify the packages without replacing existing files
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_ID: ${{ github.event.release.id }}
+          RELEASE_ID: ${{ needs.prepare.outputs.release_id }}
+          TAG: ${{ inputs.release_tag }}
         shell: bash
         run: |
           set -euo pipefail
           repo="$GITHUB_REPOSITORY"
-          tag="$GITHUB_REF_NAME"
+          tag="$TAG"
           version="${tag#v}"
           files=("retrysift-$version-py3-none-any.whl" "retrysift-$version.tar.gz")
           sha256sum "${files[@]}" > SHA256SUMS
@@ -147,9 +170,10 @@ jobs:
     needs: [prepare, assets]
     if: >-
       !cancelled() && needs.prepare.result == 'success' && needs.prepare.outputs.artifact != '' &&
-      ((github.event_name == 'release' && needs.assets.result == 'success') ||
-       (github.event_name == 'workflow_dispatch' && inputs.publish &&
-        github.ref_type == 'tag' && inputs.manifest_sha256 != ''))
+      github.event_name == 'workflow_dispatch' && inputs.publish && inputs.release_tag != '' &&
+      needs.prepare.outputs.release_id != '' &&
+      ((inputs.manifest_sha256 == '' && needs.assets.result == 'success') ||
+       (inputs.manifest_sha256 != '' && needs.assets.result == 'skipped'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
