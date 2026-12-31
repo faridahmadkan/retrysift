@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "retrysift"
-version = "0.1.1"
+version = "0.1.2"
 description = "Find recurring MCP tool failures, trace retries and compare matched agent runs locally."
 authors = [{name = "Farid Ahmad Khan"}]
 maintainers = [{name = "Farid Ahmad Khan"}]
@@ -29,10 +29,10 @@ requires-python = ">=3.11"
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/faridahmadkan/retrysift"
+Homepage = "https://retrysift.faridahmad.com/"
 "Author website" = "https://faridahmad.com/"
 Repository = "https://github.com/faridahmadkan/retrysift"
-Documentation = "https://github.com/faridahmadkan/retrysift#readme"
+Documentation = "https://retrysift.faridahmad.com/docs/"
 Issues = "https://github.com/faridahmadkan/retrysift/issues"
 Changelog = "https://github.com/faridahmadkan/retrysift/blob/main/CHANGELOG.md"
 Releases = "https://github.com/faridahmadkan/retrysift/releases"
