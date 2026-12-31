@@ -1,14 +1,16 @@
 # Releasing RetrySift
 
-When the repository owner publishes a stable GitHub release, [Publish to PyPI](https://github.com/faridahmadkan/retrysift/actions/workflows/publish.yml) tests the tagged commit, builds the wheel and source archive, and attaches them to the release with `SHA256SUMS`. It downloads the attachments and compares their contents before submitting the same two packages to [PyPI](https://pypi.org/project/retrysift/).
+Tests, package publishing and website deployment start manually. A GitHub release does not publish to PyPI. Run each workflow from the current main branch. The package upload checkbox is off by default.
 
 ## Prepare the release
 
 1. Choose a new stable version in the form `X.Y.Z`. Update `pyproject.toml`, the CLI version in `src/retrysift/cli.py`, `CITATION.cff` and `CHANGELOG.md` together.
-2. Merge the reviewed changes into `main` and check the test results. For a rehearsal, select **Run workflow** on `main` with the checksum blank and **Recover** unchecked. This runs the checks and saves a temporary Actions artifact without changing GitHub Releases or PyPI.
-3. Open [New release](https://github.com/faridahmadkan/retrysift/releases/new). Create the matching tag, such as `v0.1.1` for version `0.1.1`, on the reviewed commit. Write the release notes and leave the package attachments to the workflow.
-4. After completing the checks below, choose **Publish release**. This is the public release decision. Ordinary pushes, tag creation alone, drafts and prereleases do not publish to PyPI.
-5. Check the workflow results and verify the files on both sites. In a fresh environment, install the new version with `python -m pip install retrysift==X.Y.Z` and run `retrysift demo`.
+2. Merge the reviewed changes. Open [Test](https://github.com/faridahmadkan/retrysift/actions/workflows/test.yml), choose **Run workflow** on main and review the results on all platforms.
+3. For a rehearsal, open [Publish to PyPI](https://github.com/faridahmadkan/retrysift/actions/workflows/publish.yml). Choose **Run workflow** on main and leave all inputs blank or unchecked. The workflow tests and builds the packages without publishing them.
+4. After the checks below, create a [stable GitHub release](https://github.com/faridahmadkan/retrysift/releases/new) with the matching tag `vX.Y.Z` on the reviewed commit. Add the notes and leave the package attachments to the manual publishing step.
+5. Open [Publish to PyPI](https://github.com/faridahmadkan/retrysift/actions/workflows/publish.yml) on main. Enter the tag in **Stable GitHub release tag**. For a new release leave the manifest digest blank. Leave **Publish** unchecked to test that tag. When you are ready to publish, check **Publish** and run the workflow. The owner must request the upload. The workflow verifies the release and version, tests the tagged code, then attaches and checks the files before uploading the same packages to PyPI.
+6. Verify [PyPI](https://pypi.org/project/retrysift/) and the GitHub release. In a fresh environment run `python -m pip install retrysift==X.Y.Z` and `retrysift demo`.
+7. To update the website separately, open [Publish verified downloads](https://github.com/faridahmadkan/retrysift-pages/actions/workflows/pages.yml), choose **Run workflow** on main and enter `X.Y.Z` without the v. Verify the [downloads](https://retrysift.faridahmad.com/releases/) after deployment.
 
 ## Local checks
 
@@ -42,4 +44,4 @@ The trusted publisher is scoped to `faridahmadkan/retrysift`, workflow `publish.
 
 If a job fails, inspect its log and check which files reached each site. For transient failures, rerun only the failed jobs while the original build artifact is available. The workflow preserves existing attachments and stops if their bytes differ. Never move a published tag or replace an existing version to correct a package.
 
-To verify an existing stable GitHub release, review its two files against the original build and compute the manifest digest with `sha256sum SHA256SUMS`. Select **Run workflow**, choose the release tag, enter the digest and leave **Recover** unchecked. To recover a release missing from PyPI, first confirm that the version is absent, then repeat with **Recover** checked. Manual recovery requires the matching release tag and reviewed digest and uses the existing files.
+To verify an existing stable GitHub release, check its files against the original build and compute the manifest digest with `sha256sum SHA256SUMS`. Run **Publish to PyPI** from main, enter the tag and digest, and leave **Publish** unchecked. To recover missing PyPI files, first confirm that the version is absent, then repeat with **Publish** checked. Recovery uses the existing verified files.
