@@ -9,7 +9,7 @@ Find the errors your agent keeps hitting. See which retries work. Measure what c
 
 RetrySift is a local command-line tool for MCP stdio servers. It counts distinct affected tasks, links each pattern to the calls that support it, and keeps a successful tool retry separate from the task's final outcome.
 
-Created and maintained by **[Farid Ahmad Khan](https://faridahmad.com/)** · [Official repository](https://github.com/faridahmadkan/retrysift) · [Releases](https://github.com/faridahmadkan/retrysift/releases) · [Report an issue](https://github.com/faridahmadkan/retrysift/issues)
+Created and maintained by **[Farid Ahmad Khan](https://faridahmad.com/)** · [Official website](https://retrysift.faridahmad.com/) · [Documentation](https://retrysift.faridahmad.com/docs/) · [Repository](https://github.com/faridahmadkan/retrysift) · [Releases](https://github.com/faridahmadkan/retrysift/releases) · [Report an issue](https://github.com/faridahmadkan/retrysift/issues)
 
 ## Try it in two commands
 
