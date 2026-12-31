@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.1.2] · 2026-12-31
+
+- Linked the [official website](https://retrysift.faridahmad.com/) and [documentation](https://retrysift.faridahmad.com/docs/) from PyPI and the README. Updated the software citation to point to the project website. No runtime changes.
+
 ## [0.1.1] · 2026-12-30
 
 - Fixed the example server and client for MCP SDK 2.x while keeping compatibility with 1.x. The example resolves the settings warning seen with SDK 1.29.0.
@@ -18,5 +22,6 @@ First public release of RetrySift for Python 3.11 and later.
 - Explore 24 synthetic runs with `retrysift demo`. Inspect the recovered file write and failed task with `retrysift demo --show B12`.
 - Optionally group approved redacted error summaries with a local embedding model.
 
+[0.1.2]: https://github.com/faridahmadkan/retrysift/releases/tag/v0.1.2
 [0.1.1]: https://github.com/faridahmadkan/retrysift/releases/tag/v0.1.1
 [0.1.0]: https://github.com/faridahmadkan/retrysift/releases/tag/v0.1.0
