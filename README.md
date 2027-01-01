@@ -4,6 +4,7 @@
 [![Tests](https://github.com/faridahmadkan/retrysift/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/faridahmadkan/retrysift/actions/workflows/test.yml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776ab)](https://github.com/faridahmadkan/retrysift/blob/main/pyproject.toml)
 [![Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-196b51)](https://github.com/faridahmadkan/retrysift/blob/main/LICENSE)
+[![Featured on DevShelf](https://img.shields.io/badge/Featured%20on-DevShelf-blueviolet?style=flat-square&logo=googlechrome&logoColor=white)](https://devshelf.ritualdev.in/)
 
 Find the errors your agent keeps hitting. See which retries work. Measure what changed after a prompt edit.
 
